@@ -47,7 +47,7 @@ def load_bib(path: Path) -> pybtex.database.BibliographyData:
 
 
 def tex_to_plain(value: str) -> str:
-    """pybtex value -> plain Unicode text, trimmed.
+    r"""pybtex value -> plain Unicode text, trimmed.
 
     pybtex < 0.26 stores bib fields as RichText (converted via to_unicode());
     0.26+ stores plain str with LaTeX escapes still in it. Decode the escapes,

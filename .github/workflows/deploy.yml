@@ -106,6 +106,7 @@ jobs:
         run: |
           pip3 install -r requirements.txt
           python3 bin/update_cv_publications.py
+          mkdir -p assets/rendercv/rendercv_output
           rendercv render _data/cv.yml --rendercv-settings assets/rendercv/settings.yaml --design assets/rendercv/design.yaml
           rm -f assets/rendercv/rendercv_output/*.typ
           rm -rf rendercv_output # stray copy rendercv writes to the working directory; never commit it

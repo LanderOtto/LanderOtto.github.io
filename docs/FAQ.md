@@ -296,6 +296,7 @@ Build and deployment:
 
 - `deploy.yml`: builds the site and deploys it to GitHub Pages (the `gh-pages` branch)
 - the `Render CV PDF` step of `deploy.yml` regenerates your CV PDF with [RenderCV](https://github.com/rendercv/rendercv) from `_data/cv.yml` during the deploy build; the PDF is served from the deployed site (gh-pages) and is not committed to git
+- the CV's `Publications:` section is auto-filled from `_bibliography/papers.bib` at deploy time by `bin/update_cv_publications.py`, so the committed `_data/cv.yml` intentionally has no `Publications:` section. Edit the `.bib`, then re-run `python3 bin/update_cv_publications.py` locally (or rely on the next deploy)
 - `update-citations.yml`: runs `bin/update_scholar_citations.py` on a schedule to refresh `_data/citations.yml` with Google Scholar citation counts. See [Setting up a Personal Access Token (PAT) for Google Scholar Citation Updates](CUSTOMIZE.md#setting-up-a-personal-access-token-pat-for-google-scholar-citation-updates)
 - `update-tocs.yml`: regenerates the `<!--ts-->…<!--te-->` table of contents blocks in changed Markdown files
 
