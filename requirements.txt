@@ -1,4 +1,6 @@
 nbconvert
+pybtex>=0.24 # bibtex parsing for bin/update_cv_publications.py (front-matter strip, @string expansion, LaTeX→UTF-8)
+latexcodec # direct dep for bin/update_cv_publications.py: registers the ulatex codec (pybtex transitive; declare explicitly so a pybtex change can't silently break the script)
 pyyaml
 rendercv[full]==2.3 # pinned: the settings schema and CLI flags in assets/rendercv/settings.yaml + render-cv.yml are validated against 2.3
 scholarly
