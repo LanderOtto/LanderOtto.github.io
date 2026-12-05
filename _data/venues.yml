@@ -1,9 +1,32 @@
-"AJP":
-  url: https://aapt.scitation.org/journal/ajp
-  color: "#00369f"
+# Venue abbreviations used in _bibliography/papers.bib (`abbr` field).
+# Each entry adds a link (and optional color) to the abbreviation badge.
 
-"PhysRev":
-  url: https://journals.aps.org/
+"JLAMP":
+  url: https://www.sciencedirect.com/journal/journal-of-logical-and-algebraic-methods-in-programming
 
-"Vision":
-  color: "#009f36"
+"SNCS":
+  url: https://link.springer.com/journal/42979
+
+"FGCS":
+  url: https://www.sciencedirect.com/journal/future-generation-computer-systems
+
+"FM24":
+  url: https://www.fm24.polimi.it/
+
+"ProcediaCS":
+  url: https://www.sciencedirect.com/journal/procedia-computer-science
+
+"SC26-W":
+  url: https://sc26.supercomputing.org/
+
+"EuroPar25-W":
+  url: https://2025.euro-par.org/
+
+"EuroPar24-W":
+  url: https://www.hipes-workshop.org/home-2024/
+
+"COMPSAC23":
+  url: https://ieeecompsac.computer.org/2023/
+
+"eScience26":
+  url: https://www.escience-conference.org/2026/

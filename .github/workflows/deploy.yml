@@ -70,7 +70,7 @@ jobs:
       - name: Setup Ruby 💎
         uses: ruby/setup-ruby@v1
         with:
-          ruby-version: "3.3.5"
+          ruby-version: "3.3"
           bundler-cache: true
       - name: Setup Python 🐍
         uses: actions/setup-python@v7
@@ -101,6 +101,16 @@ jobs:
         run: |
           npm install -g purgecss
           purgecss -c purgecss.config.js
+      - name: Render CV PDF
+        if: github.event_name != 'pull_request'
+        run: |
+          pip3 install -r requirements.txt
+          python3 bin/update_cv_publications.py
+          rendercv render _data/cv.yml --rendercv-settings assets/rendercv/settings.yaml --design assets/rendercv/design.yaml
+          rm -f assets/rendercv/rendercv_output/*.typ
+          rm -rf rendercv_output # stray copy rendercv writes to the working directory; never commit it
+          mkdir -p _site/assets/rendercv/rendercv_output
+          cp assets/rendercv/rendercv_output/*.pdf _site/assets/rendercv/rendercv_output/
       - name: Deploy 🚀
         if: github.event_name != 'pull_request'
         uses: JamesIves/github-pages-deploy-action@v4

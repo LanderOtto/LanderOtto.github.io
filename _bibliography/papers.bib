@@ -1,115 +1,186 @@
 ---
 ---
 
-@string{aps = {American Physical Society,}}
+@string{jlap = {Journal of Logical and Algebraic Methods in Programming,}}
+@string{snpub = {SN Computer Science,}}
+@string{fgcs = {Future Generation Computer Systems,}}
 
-@book{einstein1920relativity,
-  title     = {Relativity: the Special and General Theory},
-  author    = {Einstein, Albert},
-  year      = {1920},
-  publisher = {Methuen & Co Ltd},
-  html      = {relativity.html}
-}
-
-@book{einstein1956investigations,
+@article{mulone2026hardklaam,
   bibtex_show = {true},
-  title       = {Investigations on the Theory of the Brownian Movement},
-  author      = {Einstein, Albert},
-  year        = {1956},
-  publisher   = {Courier Corporation},
-  preview     = {brownian-motion.gif}
+  abbr        = {JLAMP},
+  title       = {{Hard-KLAIM}: Hardening {MCP}-enabled agentic workflows with a locality-aware type-and-effect system for trace safety},
+  author      = {Marco Aldinucci and Andrea Bracciali and Iacopo Colonnelli and Medić, Doriana and Alberto Mulone and Luca Roversi and Marco Edoardo Santimaria},
+  journal     = {Journal of Logical and Algebraic Methods in Programming},
+  volume      = {152},
+  pages       = {101191},
+  year        = {2027},
+  doi         = {10.1016/j.jlamp.2026.101191},
+  html        = {https://doi.org/10.1016/j.jlamp.2026.101191},
+  pdf         = {https://iris.unito.it/retrieve/7193ff65-0214-443e-8f1c-97891887d0cb/1-s2.0-S2352220826000830-main.pdf},
+  abstract    = {Large language model (LLM)-based hosts can use the Model Context Protocol (MCP) to invoke workflow-facing tools that inspect artefacts, propose changes, submit executions, and expose data across distributed localities. Although each tool call may be authorised individually, their composition can still produce unsafe behaviour: executing a change other than the approved proposal, amplifying capabilities, losing provenance, or exposing information without regard to its sources. We present Hard-KLAIM, a locality-aware type-and-effect extension of KLAIM(A Kernel Language for Agents Interaction and Mobility), together with an operational semantics for this boundary. An agentic delegate comprises an LLM, its execution context and tool interfaces, a fixed declared capability set, and a protocol state that progresses from proposal through commitment to execution. Immutable dynamic bindings, typed tool effects, exact proposal identifiers, prefix-sensitive admissibility, and trace-derived stages connect proposal, approval, commitment, execution, and exposure without duplicating control state. We prove one-step provenance-and-authority confinement and derive finite-trace safety by induction. Every reachable configuration that satisfies the initial well-formedness and administrative-closure conditions preserves deterministic monotone stages, single assignment and unique production, conservative provenance, exact proposal--approval--commitment binding, capability non-amplification, source-closed exposure, and boundary fidelity. This guarantee concerns traces at the agent--tool--workflow boundary, rather than the internal reasoning of the LLM, and depends on authoritative declarations, conservative tool schemas, faithful runtime adapters, and administrative closure. The results are supported by JANJI-ROCQ, a complete mechanised formalisation in the Rocq proof assistant. Constructing the proofs exposed missing premises and intermediate results; the resulting refinements were incorporated into the Hard-KLAIM calculus and its mathematical presentation.}
 }
 
-@article{einstein1950meaning,
-  abbr        = {AJP},
+@article{sciacca2026hybridstreaming,
   bibtex_show = {true},
-  title       = {The meaning of relativity},
-  author      = {Einstein, Albert and Taub, AH},
-  journal     = {American Journal of Physics},
-  volume      = {18},
-  number      = {6},
-  pages       = {403--404},
-  year        = {1950},
-  publisher   = {American Association of Physics Teachers}
+  abbr        = {SNCS},
+  title       = {Hybrid Streaming Workflows for Scalable Visualization in Astronomy and Cosmology},
+  author      = {Sciacca, Eva and Tuccari, Nicola and Santimaria, Marco Edoardo and Cesare, Valentina and Vitello, Fabio and Mulone, Alberto and Medić, Doriana and Colonnelli, Iacopo},
+  journal     = {SN Computer Science},
+  volume      = {7},
+  number      = {5},
+  pages       = {527},
+  year        = {2026},
+  month       = {jun},
+  doi         = {10.1007/s42979-026-05076-4},
+  html        = {https://doi.org/10.1007/s42979-026-05076-4},
+  pdf         = {https://link.springer.com/content/pdf/10.1007/s42979-026-05076-4.pdf},
+  abstract    = {Modern astrophysics and cosmology generate petabyte-scale datasets that demand advanced tools for scalable visualization and analysis. The Visualization Interface for the Virtual Observatory (VisIVO) provides multi-dimensional data exploration, but its integration with heterogeneous computing infrastructures and data-intensive workflows has remained challenging. Here we present a portable and reproducible approach that combines VisIVO with the StreamFlow workflow engine and the CAPIO middleware. StreamFlow enables hybrid execution across cloud-HPC environments, while CAPIO injects transparent I/O streaming into legacy file-based pipelines without modifying application code. Together, these technologies accelerate high--performance visualization, improve reproducibility, and reduce I/O bottlenecks. We demonstrate our approach on large-scale cosmological simulations produced with ChaNGa and GADGET-based codes, including studies of massive neutrinos in the DEMNUni suite. Our results show that streaming-enhanced workflows deliver up to 50{\%} performance gains and enable interactive, scalable visualization across distributed infrastructures, paving the way for exascale-ready scientific discovery.}
 }
 
-@article{PhysRev.47.777,
-  abbr              = {PhysRev},
-  title             = {Can Quantum-Mechanical Description of Physical Reality Be Considered Complete?},
-  author            = {Einstein*†, A. and Podolsky*, B. and Rosen*, N.},
-  abstract          = {In a complete theory there is an element corresponding to each element of reality. A sufficient condition for the reality of a physical quantity is the possibility of predicting it with certainty, without disturbing the system. In quantum mechanics in the case of two physical quantities described by non-commuting operators, the knowledge of one precludes the knowledge of the other. Then either (1) the description of reality given by the wave function in quantum mechanics is not complete or (2) these two quantities cannot have simultaneous reality. Consideration of the problem of making predictions concerning a system on the basis of measurements made on another system that had previously interacted with it leads to the result that if (1) is false then (2) is also false. One is thus led to conclude that the description of reality as given by a wave function is not complete.},
-  journal           = {Phys. Rev.},
-  location          = {New Jersey},
-  volume            = {47},
-  issue             = {10},
-  pages             = {777--780},
-  numpages          = {0},
-  year              = {1935},
-  month             = {May},
-  publisher         = aps,
-  doi               = {10.1103/PhysRev.47.777},
-  url               = {https://link.aps.org/doi/10.1103/PhysRev.47.777},
-  html              = {https://journals.aps.org/pr/abstract/10.1103/PhysRev.47.777},
-  pdf               = {example_pdf.pdf},
-  altmetric         = {248277},
-  dimensions        = {true},
-  google_scholar_id = {qyhmnyLat1gC},
-  video             = {https://www.youtube-nocookie.com/embed/aqz-KE-bpKQ},
-  additional_info   = {. *More Information* can be [found here](https://github.com/alshedivat/al-folio/)},
-  annotation        = {* Example use of superscripts<br>† Albert Einstein},
-  selected          = {true},
-  inspirehep_id     = {3255}
-}
-
-@article{einstein1905molekularkinetischen,
-  title     = {{\"U}ber die von der molekularkinetischen Theorie der W{\"a}rme geforderte Bewegung von in ruhenden Fl{\"u}ssigkeiten suspendierten Teilchen},
-  author    = {Einstein, A.},
-  journal   = {Annalen der physik},
-  volume    = {322},
-  number    = {8},
-  pages     = {549--560},
-  year      = {1905},
-  publisher = {Wiley Online Library}
-}
-
-@article{einstein1905movement,
-  abbr    = {Ann. Phys.},
-  title   = {Un the movement of small particles suspended in statiunary liquids required by the molecular-kinetic theory 0f heat},
-  author  = {Einstein, A.},
-  journal = {Ann. Phys.},
-  volume  = {17},
-  pages   = {549--560},
-  year    = {1905}
-}
-
-@article{einstein1905electrodynamics,
-  title  = {On the electrodynamics of moving bodies},
-  author = {Einstein, A.},
-  year   = {1905}
-}
-
-@article{einstein1905photoelectriceffect,
+@article{mulone2026formal,
   bibtex_show = {true},
-  abbr        = {Ann. Phys.},
-  title       = {{{\"U}ber einen die Erzeugung und Verwandlung des Lichtes betreffenden heuristischen Gesichtspunkt}},
-  author      = {Albert Einstein},
-  abstract    = {This is the abstract text.},
-  journal     = {Ann. Phys.},
-  volume      = {322},
-  number      = {6},
-  pages       = {132--148},
-  year        = {1905},
-  doi         = {10.1002/andp.19053220607},
-  award       = {Albert Einstein receveid the **Nobel Prize in Physics** 1921 *for his services to Theoretical Physics, and especially for his discovery of the law of the photoelectric effect*},
-  award_name  = {Nobel Prize}
+  abbr        = {FGCS},
+  title       = {A formal framework for fault tolerance in hybrid scientific workflows},
+  author      = {Alberto Mulone and Medić, Doriana and Iacopo Colonnelli and Marco Aldinucci},
+  journal     = {{F}uture {G}eneration {C}omputer {S}ystems},
+  volume      = {176},
+  pages       = {108188},
+  year        = {2026},
+  doi         = {10.1016/j.future.2025.108188},
+  html        = {https://doi.org/10.1016/j.future.2025.108188},
+  pdf         = {https://iris.unito.it/retrieve/b9adc822-4455-4fe1-a8c1-8a66c084335e/1-s2.0-S0167739X25004820-main.pdf},
+  abstract    = {In large-scale distributed systems, failures are routine events whose occurrences increase with the number of computational tasks and execution locations. The advantage of representing an application as a workflow is the possibility of exploiting Workflow Management System (WMS) features such as portability, scalability, and, crucially, reliability. Among these, reliability is essential for ensuring robust execution in dynamic and failure-prone environments. In recent years, the emergence of hybrid workflows has posed new and intriguing challenges by increasing the possibility of distributing computations involving heterogeneous and independent environments. Consequently, the number of possible points of failure during the execution increased, creating a need for sophisticated fault tolerance mechanisms capable of addressing the specific requirements of hybrid systems. This work introduces a formal framework for a fault tolerance mechanism in hybrid workflows, enabling failure recovery through a rollback approach. The framework is rigorously defined by adapting and extending an existing workflow semantics tailored for hybrid execution. Our method leverages provenance data from workflow execution up to the point of failure, and creates a recovery workflow that spans multiple infrastructures. The rollback approach provides a robust and reliable strategy to ensure resilience against step failures and potential data loss. We then implement this mechanism in the StreamFlow WMS, and evaluate it using two case studies: the 1000 Genomes workflow and a synthetic workflow featuring iterative patterns. Experiments showcase the conceptual validity of our approach and assess the overhead introduced by the mechanism, including data availability checks.},
+  selected    = {true}
 }
 
-@book{przibram1967letters,
+@inproceedings{colonnelli2024swirl,
   bibtex_show = {true},
-  title       = {Letters on wave mechanics},
-  author      = {Einstein, Albert and Schrödinger, Erwin and Planck, Max and Lorentz, Hendrik Antoon and Przibram, Karl},
-  year        = {1967},
-  publisher   = {Vision},
-  preview     = {wave-mechanics.gif},
-  abbr        = {Vision}
+  abbr        = {FM24},
+  title       = {Introducing {SWIRL}: An Intermediate Representation Language for Scientific Workflows},
+  author      = {Iacopo Colonnelli and Medić, Doriana and Alberto Mulone and Viviana Bono and Luca Padovani and Marco Aldinucci},
+  booktitle   = {Formal Methods. FM 2024},
+  volume      = {14933},
+  pages       = {226--244},
+  year        = {2025},
+  month       = {sep},
+  publisher   = {Springer Nature Switzerland},
+  editor      = {Andr{\'e} Platzer and Kristin Yvonne Rozier and Matteo Pradella and Matteo Rossi},
+  series      = {Lecture Notes in Computer Science},
+  doi         = {10.1007/978-3-031-71162-6_12},
+  html        = {https://doi.org/10.1007/978-3-031-71162-6_12},
+  pdf         = {https://iris.unito.it/retrieve/b39a6f09-a8d3-4974-abf6-c109916694fa/PDFEditoriale.pdf},
+  abstract    = {In the ever-evolving landscape of scientific computing, properly supporting the modularity and complexity of modern scientific applications requires new approaches to workflow execution, like seamless interoperability between different workflow systems, distributed-by-design workflow models, and automatic optimisation of data movements. In order to address this need, this article introduces SWIRL, an intermediate representation language for scientific workflows. In contrast with other product-agnostic workflow languages, SWIRL is not designed for human interaction but to serve as a low-level compilation target for distributed workflow execution plans. The main advantages of SWIRL semantics are low-level primitives based on the send/receive programming model and a formal framework ensuring the consistency of the semantics and the specification of translating workflow models represented by Directed Acyclic Graphs (DAGs) into SWIRL workflow descriptions. Additionally, SWIRL offers rewriting rules designed to optimise execution traces, accompanied by corresponding equivalence. An open-source SWIRL compiler toolchain has been developed using the ANTLR Python3 bindings.},
+  selected    = {true}
+}
+
+@article{colonnelli2024federated,
+  bibtex_show = {true},
+  abbr        = {ProcediaCS},
+  title       = {Cross-Facility Federated Learning},
+  author      = {Colonnelli, Iacopo and Birke, Robert and Malenza, Giulio and Mittone, Gianluca and Mulone, Alberto and Galjaard, Jeroen and Chen, Lydia Y. and Bassini, Sanzio and Scipione, Gabriella and Martinovi\v{c}, Jan and Vondr\'{a}k, Vit and Aldinucci, Marco},
+  journal     = {Procedia Computer Science},
+  volume      = {240},
+  pages       = {3--12},
+  year        = {2024},
+  publisher   = {Elsevier},
+  doi         = {10.1016/j.procs.2024.07.003},
+  html        = {https://www.sciencedirect.com/science/article/pii/S1877050924016909},
+  abstract    = {In a decade, AI frontier research transitioned from the researcher's workstation to thousands of high-end hardware-accelerated compute nodes. This rapid evolution shows no signs of slowing down in the foreseeable future. While top cloud providers may be able to keep pace with this growth rate, obtaining and efficiently exploiting computing resources at that scale is a daunting challenge for universities and SMEs. This work introduces the Cross-Facility Federated Learning (XFFL) framework to bridge this compute divide, extending the opportunity to efficiently exploit multiple independent data centres for extreme-scale deep learning tasks to data scientists and domain experts. XFFL relies on hybrid workflow abstractions to decouple tasks from environment-specific technicalities, reducing complexity and enhancing reusability. In addition, Federated Learning (FL) algorithms eliminate the need to move large amounts of data between different facilities, reducing time-to-solution and preserving data privacy. The XFFL approach is empirically evaluated by training a full LLaMAv2 7B instance on two facilities of the EuroHPC JU, showing how the increased computing power completely compensates for the additional overhead introduced by two data centres.},
+  selected    = {true}
+}
+
+@inproceedings{santimaria2026agents,
+  bibtex_show = {true},
+  abbr        = {SC26-W},
+  title       = {{Agents at Your Service: Reuse-First Workflow Composition with Laminar 3.0}},
+  author      = {Santimaria, Marco Edoardo and Filgueira, Rosa and Mulone, Alberto and Colonnelli, Iacopo and Aldinucci, Marco},
+  booktitle   = {SC26-W: Workshops of the International Conference for High Performance Computing, Networking, Storage and Analysis},
+  pages       = {488-495},
+  year        = {2026},
+  month       = {Nov},
+  publisher   = {IEEE Computer Society},
+  doi         = {10.1109/SCW72768.2026.00092},
+  html        = {https://doi.org/10.1109/SCW72768.2026.00092},
+  abstract    = {Large language models show promise as software development assistants, but their tendency to hallucinate makes them unreliable for directly generating workflow implementations in specialized coordination languages. This paper presents Laminar 3.0, an evolution of the Laminar serverless framework that integrates a bounded, prompt-chained pipeline of rolespecialized LLM agents to support workflow discovery and composition. It introduces an LLM-driven metadata generation mechanism to enrich the workflow registry, a hybrid retrieval mechanism combining semantic search, lexical search, and LLMbased re-ranking, and a retrieval-first, constraint-guided generation pipeline that proposes workflow skeletons only when no suitable artifacts exist. Laminar 3.0 prioritizes reuse and synthesizes only the coordination layer, leaving host semantics under developer control. Experiments show semantic retrieval remains robust even for compressed queries, achieving 79\% top-1 and 81\% top-3 retrieval, while the generation pipeline produces skeletons with a CodeBLEU score of 0.946, substantially outperforming direct generation with vanilla prompting.}
+}
+
+@inproceedings{fogliobonda2025accelerating,
+  bibtex_show = {true},
+  abbr        = {EuroPar25-W},
+  title       = {Accelerating {SWIRL} Workflows: {A} High-Performance {Rust} Backend for Distributed Execution},
+  author      = {Tommaso Foglio Bonda and Medić, Doriana and Alberto Mulone and Marco Aldinucci},
+  booktitle   = {Euro-Par 2025: Parallel Processing Workshops - Euro-Par 2025 Satellite Events, Dresden, Germany, August 25-29, 2025, Revised Selected Papers},
+  volume      = {16294},
+  pages       = {265--277},
+  year        = {2025},
+  publisher   = {Springer},
+  editor      = {Lars Sch{\"{u}}tze and Jer{\'{o}}nimo Castrill{\'{o}}n and Demetris Zeinalipour and Joze M. Rozanec and Michael Alexander and Sergio Iserte and Jos{\'{e}} Cano and Matteo Nardelli and Pierangelo di Sanzo and Iacopo Colonnelli and Ahmed Kamaleldin and Lester Kalms and Ayesha Afzal and Leonel Sousa and Michael F{\"{a}}rber},
+  series      = {Lecture Notes in Computer Science},
+  doi         = {10.1007/978-3-032-19144-1_21},
+  html        = {https://doi.org/10.1007/978-3-032-19144-1_21}
+}
+
+@inproceedings{mulone2024faulttolerance,
+  bibtex_show = {true},
+  abbr        = {EuroPar24-W},
+  title       = {A Fault Tolerance mechanism for Hybrid Scientific Workflows},
+  author      = {Alberto Mulone and Medić, Doriana and Marco Aldinucci},
+  booktitle   = {1st workshop about {H}igh-{P}erformance e-{S}cience (HiPES)},
+  volume      = {15386},
+  pages       = {141--153},
+  year        = {2024},
+  month       = {aug},
+  publisher   = {Springer Nature Switzerland},
+  editor      = {Caino-Lores, Silvina and Zeinalipour, Demetris and Doudali, Thaleia Dimitra and Singh, David E. and Garz{\'o}n, Gracia Ester Mart{\'\i}n and Sousa, Leonel and Andrade, Diego and Cucinotta, Tommaso and D'Ambrosio, Donato and Diehl, Patrick and Dolz, Manuel F. and Jukan, Admela and Montella, Raffaele and Nardelli, Matteo and Garcia-Gasulla, Marta and Neuwirth, Sarah},
+  doi         = {10.1007/978-3-031-90203-1_13},
+  html        = {https://doi.org/10.1007/978-3-031-90203-1_13},
+  abstract    = {In large distributed systems, failures are a daily event occurring frequently, especially with growing numbers of computation tasks and locations on which they are deployed. The advantage of representing an application as a workflow is possibility to utilize the Workflow Management Systems which are reliable systems guaranteeing the correct execution of the application and providing the features such as portability, scalability, and fault tolerance. Over recent years, the emergence of hybrid workflows has posed new and intriguing challenges by increasing the possibility of distributing computations involving heterogeneous and independent environments. As a consequence, the number of possible points of failure in the execution augmented, creating different important challenges interesting to study.}
+}
+
+@inproceedings{mulone2023porting,
+  bibtex_show = {true},
+  abbr        = {COMPSAC23},
+  title       = {Porting the {V}ariant {C}alling {P}ipeline for {NGS} data in cloud-{HPC} environment},
+  author      = {Alberto Mulone and Sherine Awad and Davide Chiarugi and Marco Aldinucci},
+  booktitle   = {47th {IEEE} Annual Computers, Software, and Applications Conference, {COMPSAC} 2023},
+  pages       = {1858--1863},
+  year        = {2023},
+  publisher   = {{IEEE}},
+  editor      = {Hossain Shahriar and Yuuichi Teranishi and Alfredo Cuzzocrea and Moushumi Sharmin and Dave Towey and A. K. M. Jahangir Alam Majumder and Hiroki Kashiwazaki and Ji{-}Jiang Yang and Michiharu Takemoto and Nazmus Sakib and Ryohei Banno and Sheikh Iqbal Ahamed},
+  doi         = {10.1109/COMPSAC57700.2023.00288},
+  html        = {https://doi.org/10.1109/COMPSAC57700.2023.00288},
+  pdf         = {https://iris.unito.it/bitstream/2318/1919364/1/paper.pdf},
+  abstract    = {In recent years we have understood the importance of analyzing and sequencing human genetic variation. A relevant aspect that emerged from the Covid-19 pandemic was the need to obtain results very quickly; this involved using High-Performance Computing (HPC) environments to execute the Next Generation Sequencing (NGS) pipeline. However, HPC is not always the most suitable environment for the entire execution of a pipeline, especially when it involves many heterogeneous tools. The ability to execute parts of the pipeline on different environments can lead to higher performance but also cheaper executions. This work shows the design and optimization process that led us to a state-of-the-art Variant Calling hybrid workflow based on the StreamFlow Workflow Management System (WfMS). We also compare StreamFlow with Snakemake, an established WfMS targeting HPC facilities, observing comparable performance on single environments and satisfactory improvements with a hybrid cloud-HPC configuration.}
+}
+
+@inproceedings{mulone2026reusability,
+  bibtex_show = {true},
+  abbr        = {eScience26},
+  title       = {Quantifying reusability in scientific workflows},
+  author      = {Alberto Mulone and Iacopo Colonnelli and Marco Edoardo Santimaria and Marco Aldinucci and Michela Taufer},
+  booktitle   = {{IEEE} International Conference on eScience, eScience 2026},
+  pages       = {778--779},
+  year        = {2026},
+  month       = {sep},
+  publisher   = {{IEEE}},
+  doi         = {10.1109/ESCIENCE70237.2026.00116},
+  html        = {https://doi.org/10.1109/eScience70237.2026.00116},
+  pdf         = {https://iris.unito.it/retrieve/696d8764-7c56-43c3-96d5-3703770868aa/escience_2026___poster_A.pdf},
+  abstract    = {Curated workflow catalogs are central to modern scientific computing, yet the reuse of existing components remains surprisingly limited. This challenge is further amplified by AI coding assistants, which frequently generate custom logic from scratch because their optimization objectives do not explicitly reward component reuse. This work introduces a unified framework for evaluating, recommending, and adapting reusable workflow components for both human developers and AI agents. At its core is the Missed Reuse Score (MRS), a novel metric that estimates the extent to which a workflow step represents a missed opportunity to reuse an existing catalog component. An empirical analysis of community Nextflow pipelines shows that 76% of process steps are custom-built. However, 29% of all process steps have MRS values exceeding 0.5, indicating a greater-than-even likelihood of missed reuse opportunities. We also propose MRS-centered AI-assisted workflow composition tools, graph-based recommenders, and automated adapters to help users realize this reuse potential in practice.}
+}
+
+@inproceedings{colonnelli2026coworker,
+  bibtex_show = {true},
+  abbr        = {eScience26},
+  title       = {The European Centre of Excellence on Workflow Orchestration, Regularisation, Knowledge Enablement, and Retrospection},
+  author      = {Iacopo Colonnelli and Marco Aldinucci and Gabriel Antoniu and Rosa M. Badia and Sara Bozzi and Silvina Ca{\'{\i}}no{-}Lores and Barbara Cantalupo and Michael R. Crusoe and Sagar Dolas and Rosa Filgueira and Daniele Gregori and Tim Kok and Jakob L{\"{u}}ttgau and Giuseppe Melfi and Raffaele Montella and Alberto Mulone and Silvana Muscella and Simone Rizzo and Roberto Rocco and Marco Edoardo Santimaria and Gabriella Scipione and Ra{\"{u}}l Sirvent and Giuseppe Trotta and Marius van den Beek and Marco Verdicchio},
+  booktitle   = {{IEEE} International Conference on eScience, eScience 2026},
+  pages       = {724--731},
+  year        = {2026},
+  month       = {sep},
+  publisher   = {{IEEE}},
+  doi         = {10.1109/ESCIENCE70237.2026.00097},
+  html        = {https://doi.org/10.1109/ESCIENCE70237.2026.00097},
+  pdf         = {https://iris.unito.it/retrieve/94f26504-7a62-4d00-8c9c-e9fc3b8670f8/eScience_2026___CoWORKER.pdf},
+  abstract    = {The Centre of Excellence on Workflow Orchestration, Regularisation, Knowledge Enablement, and Retrospection (CoWORKER) is a European cross-disciplinary competence centre for large-scale scientific workflows that aims to improve the productivity, portability, and sustainability of complex HPCand AI-enabled applications. By integrating technical services, co-design activities, training, and community-driven standards, CoWORKER will support the complete workflow lifecycle across heterogeneous computing environments, including HPC, cloud, AI, and quantum platforms. The initiative promotes interoperability, reproducibility, and open software ecosystems while strengthening European digital sovereignty. Through collaboration with the EuroHPC ecosystem and the broader scientific community, CoWORKER seeks to accelerate workflow adoption, software modernisation, and the long-term impact of workflow-based scientific applications.}
 }

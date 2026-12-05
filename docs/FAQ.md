@@ -28,7 +28,7 @@ Here are some frequently asked questions. If you have a different question, plea
   - [How can I update icon library versions on the template](#how-can-i-update-icon-library-versions-on-the-template)
   - [How should I name plugins in v1.x?](#how-should-i-name-plugins-in-v1x)
   - [How can I propose featuring my plugin in al-folio?](#how-can-i-propose-featuring-my-plugin-in-al-folio)
-  - [Why does plugin integration use Gemfile + \_config.yml instead of a gemspec?](#why-does-plugin-integration-use-gemfile--_configyml-instead-of-a-gemspec)
+  - [Why does plugin integration use Gemfile + _config.yml instead of a gemspec?](#why-does-plugin-integration-use-gemfile--_configyml-instead-of-a-gemspec)
   - [What do all these GitHub actions/workflows mean?](#what-do-all-these-github-actionsworkflows-mean)
 
 <!--te-->
@@ -295,7 +295,7 @@ Currently we ship the following workflows.
 Build and deployment:
 
 - `deploy.yml`: builds the site and deploys it to GitHub Pages (the `gh-pages` branch)
-- `render-cv.yml`: regenerates your CV PDF with [RenderCV](https://github.com/rendercv/rendercv) when `_data/cv.yml` or the files under `assets/rendercv/` change
+- the `Render CV PDF` step of `deploy.yml` regenerates your CV PDF with [RenderCV](https://github.com/rendercv/rendercv) from `_data/cv.yml` during the deploy build; the PDF is served from the deployed site (gh-pages) and is not committed to git
 - `update-citations.yml`: runs `bin/update_scholar_citations.py` on a schedule to refresh `_data/citations.yml` with Google Scholar citation counts. See [Setting up a Personal Access Token (PAT) for Google Scholar Citation Updates](CUSTOMIZE.md#setting-up-a-personal-access-token-pat-for-google-scholar-citation-updates)
 - `update-tocs.yml`: regenerates the `<!--ts-->…<!--te-->` table of contents blocks in changed Markdown files
 
@@ -323,5 +323,5 @@ Build and deployment:
   - [How can I update icon library versions on the template](#how-can-i-update-icon-library-versions-on-the-template)
   - [How should I name plugins in v1.x?](#how-should-i-name-plugins-in-v1x)
   - [How can I propose featuring my plugin in al-folio?](#how-can-i-propose-featuring-my-plugin-in-al-folio)
-  - [Why does plugin integration use Gemfile + \_config.yml instead of a gemspec?](#why-does-plugin-integration-use-gemfile--_configyml-instead-of-a-gemspec)
+  - [Why does plugin integration use Gemfile + _config.yml instead of a gemspec?](#why-does-plugin-integration-use-gemfile--_configyml-instead-of-a-gemspec)
   - [What do all these GitHub actions/workflows mean?](#what-do-all-these-github-actionsworkflows-mean)

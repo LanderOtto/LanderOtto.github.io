@@ -380,7 +380,7 @@ Change `rendercv` to `jsonresume` to display the JSONResume format instead.
 
 ### Automatic PDF Generation (RenderCV only)
 
-If you use the RenderCV format, a GitHub Actions workflow can automatically generate a PDF version of your CV whenever you push changes to [`_data/cv.yml`](../_data/cv.yml). The PDF is saved to `assets/rendercv/rendercv_output/`.
+If you use the RenderCV format, the deploy workflow renders a PDF version of your CV whenever you push changes to [`_data/cv.yml`](../_data/cv.yml): the PDF is generated during the deploy build and served from the deployed site (gh-pages), not committed to git.
 
 **To link the auto-generated PDF to your CV page:**
 
@@ -398,7 +398,7 @@ This will add a download button on your CV page that links to the PDF. (The exac
 
 **To disable automatic PDF generation:**
 
-Delete or comment out the [`.github/workflows/render-cv.yml`](../.github/workflows/render-cv.yml) workflow file.
+Remove the "Render CV PDF" step from [`.github/workflows/deploy.yml`](../.github/workflows/deploy.yml).
 
 ## Modifying the user and repository information
 

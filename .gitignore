@@ -9,7 +9,7 @@ _site
 .tweet-cache
 .venv
 assets/libs/
-assets/rendercv/rendercv_output/*.typ
+assets/rendercv/rendercv_output/
 al-folio-upgrade-report.md
 node_modules/
 output/playwright/
@@ -19,3 +19,6 @@ vendor
 # Python bytecode from bin/ helper scripts
 __pycache__/
 *.pyc
+
+# stray rendercv output folder written to the working directory on every render
+/rendercv_output/

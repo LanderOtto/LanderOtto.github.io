@@ -9,12 +9,15 @@ on:
     paths:
       - "Gemfile"
       - "Gemfile.lock"
+      - "requirements.txt"
+      - "_bibliography/**"
       - "_config.yml"
       - "_data/**"
       - "_pages/**"
       - "_posts/**"
       - "_projects/**"
       - "assets/**"
+      - "bin/**"
       - "test/**"
       - "package.json"
       - "package-lock.json"
@@ -27,12 +30,15 @@ on:
     paths:
       - "Gemfile"
       - "Gemfile.lock"
+      - "requirements.txt"
+      - "_bibliography/**"
       - "_config.yml"
       - "_data/**"
       - "_pages/**"
       - "_posts/**"
       - "_projects/**"
       - "assets/**"
+      - "bin/**"
       - "test/**"
       - "package.json"
       - "package-lock.json"
@@ -52,7 +58,7 @@ jobs:
       - name: Setup Ruby 💎
         uses: ruby/setup-ruby@v1
         with:
-          ruby-version: "3.3.5"
+          ruby-version: "3.3"
           bundler-cache: true
 
       - name: Setup Python 🐍
@@ -98,3 +104,6 @@ jobs:
 
       - name: Run new plugin integration checks 🧩
         run: bash test/integration_new_plugins.sh
+
+      - name: Run CV sync integration test 📋
+        run: bash test/integration_cv_sync.sh
