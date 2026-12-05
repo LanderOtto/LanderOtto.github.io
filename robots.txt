@@ -1,4 +1,4 @@
 User-agent: *
 Disallow:
 
-Sitemap: https://landerlotto.github.io/sitemap.xml
+Sitemap: https://landerotto.github.io/sitemap.xml
