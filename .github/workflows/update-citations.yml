@@ -3,12 +3,30 @@ name: Update Google Scholar Citations
 on:
   schedule:
     - cron: "0 0 * * 1" # Monday
-    - cron: "0 0 * * 3" # Wednesday
-    - cron: "0 0 * * 5" # Friday
   workflow_dispatch:
 
 jobs:
+  gate:
+    runs-on: ubuntu-latest
+    outputs:
+      proceed: ${{ steps.check.outputs.proceed }}
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v7
+      - name: Gate - scheduled runs require citations.yml to exist
+        id: check
+        run: |
+          if [ "${{ github.event_name }}" = "workflow_dispatch" ] || [ -f _data/citations.yml ]; then
+            echo "proceed=true" >> "$GITHUB_OUTPUT"
+            echo "✅ Gate passed (event: ${{ github.event_name }})."
+          else
+            echo "proceed=false" >> "$GITHUB_OUTPUT"
+            echo "⏭️ _data/citations.yml does not exist - skipping scheduled run."
+          fi
+
   update-citations:
+    needs: gate
+    if: needs.gate.outputs.proceed == 'true'
     runs-on: ubuntu-latest
 
     steps:
@@ -93,9 +111,13 @@ jobs:
 
       - name: Commit and push if changed
         run: |
-          git add _data/citations.yml
-          git diff --staged --quiet || (
-            echo "📤 Committing and pushing changes..."
-            git commit -m "Update Google Scholar citations"
-            git push
-          )
+          if [ -f _data/citations.yml ]; then
+            git add _data/citations.yml
+            git diff --staged --quiet || (
+              echo "📤 Committing and pushing changes..."
+              git commit -m "Update Google Scholar citations"
+              git push
+            )
+          else
+            echo "ℹ️ No _data/citations.yml present - nothing to commit."
+          fi
